@@ -1,0 +1,128 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+"--递增搜索功能：在执行搜索（使用 / 或 ? 命令）时，
+"Vim 会在您输入搜索模式的过程中逐步匹配并高亮显示匹配的文本。
+set incsearch
+
+"--在搜索时忽略大小写
+set ignorecase
+
+"--将搜索匹配的文本高亮显示
+set hlsearch
+
+"--设置相对行号 和 当前行的绝对行号,会卡
+"set number relativenumber
+
+" set keep-english-in-normal-and-restore-in-insert restore input method when return insert mode.
+" :set keep-english-in-normal
+" :set keep-english-in-normal-and-restore-in-insert
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+
+
+" 定义映射
+nnoremap ew :action MoveTabRight<CR>
+nnoremap eW :action SplitVertically<CR>
+nnoremap es :action MoveTabDown<CR>
+nnoremap eS :action SplitHorizontally<CR>
+
+noremap we :action Unsplit<CR>
+noremap ww :action MaximizeEditorInSplit<CR>
+noremap ed :action ChangeSplitOrientation<CR>
+noremap er :action MoveEditorToOppositeTabGroup<CR>
+noremap eR :action OpenEditorInOppositeTabGroup<CR>
+noremap et :action CloseContent<CR>
+noremap ec :action CloseAllEditorsButActive<CR>
+noremap ev <C-w>c
+noremap ex :action CloseAllUnmodifiedEditors<CR>
+nmap tt gt
+
+noremap H gT
+noremap L gt
+noremap J 10j
+noremap K 10k
+noremap dd dd
+noremap dH d^
+noremap dL d$
+noremap yH y^
+noremap yL y$
+noremap cH c^
+noremap cL c$
+noremap xH x^
+noremap xL x$
+noremap vH v^
+noremap vL v$
+
+
+" ee来跳转两个窗口
+nmap ee <C-w>w 
+
+nmap <C-h> <C-w>h
+nmap <C-j> <C-w>j
+nmap <C-k> <C-w>k
+nmap <C-l> <C-w>l
+
+"开始来杠了
+nmap t1 <C-w>w<bar>g1t
+nmap t2 <C-w>w<bar>g2t
+nmap t3 <C-w>w<bar>g3t
+nmap t4 <C-w>w<bar>g4t
+nmap t5 <C-w>w<bar>g5t
+nmap t6 <C-w>w<bar>g6t
+nmap t7 <C-w>w<bar>g7t
+nmap t8 <C-w>w<bar>g8t
+nmap t9 <C-w>w<bar>g9t
+
+"在当前行上添加空白行
+nmap <CR> o<Esc>
+
+"插入模式中使用ctrl + shift + w删除后面的单词
+inoremap <C-S-w> <C-o>ce
+:imap jj <Esc>
+
+
+"function! Flash()
+"    redraw
+"    sleep 1000m
+"endfunction
+
+"暂时还不行
+"nmap b1 m9<bar>g1t<bar>:action MoveEditorToOppositeTabGroup<CR> 
+"nmap b1 m9<bar>g1t<bar>:tabdo execute "action MoveEditorToOppositeTabGroup"<CR><bar><C-9><bar><C-S-9>
+"nmap b2 :autocmd TabLeave * nested tabnext 2 <bar> autocmd TabEnter * nested execute 'action MoveEditorToOppositeTabGroup'
+
+"function! TabSwitchAndTrigger()
+""  tabnext 2
+""  execute 'sleep 1000m' 
+""  redraw
+""  execute 'sleep 1000m' 
+""  ":action MoveEditorToOppositeTabGroup
+""  execute "action MoveEditorToOppositeTabGroup"
+"endfunction
+
+"function! TabAction()
+""  :action MoveEditorToOppositeTabGroup
+"endfunction
+
+
+"nmap b3 :call TabSwitchAndTrigger() <CR>
+
+
+
+
+
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+set ideajoin
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
